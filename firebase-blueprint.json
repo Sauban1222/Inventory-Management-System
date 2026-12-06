@@ -1,0 +1,331 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated NexStock employee or administrator profile with role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "employeeCode": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "maxLength": 80 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["super_admin", "manager", "staff"] },
+        "accountStatus": { "type": "string", "enum": ["active", "inactive"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "joiningDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "EmployeeInvite": {
+      "title": "Employee Invitation",
+      "description": "Pre-assigned employee onboarding record created by Super Admin.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "employeeCode": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "maxLength": 80 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["super_admin", "manager", "staff"] },
+        "accountStatus": { "type": "string", "enum": ["active", "inactive"] },
+        "joiningDate": { "type": "string", "maxLength": 32 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "role", "accountStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Product Category",
+      "description": "Classification group for inventory products.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor supplying stock and raw goods.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 },
+        "taxNumber": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "companyName", "email", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog SKU with pricing and stock thresholds.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "minimumStockLevel": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "sku",
+        "categoryId",
+        "purchasePrice",
+        "sellingPrice",
+        "currentStock",
+        "minimumStockLevel",
+        "unit",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "B2B or retail customer record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 100 },
+        "customerType": { "type": "string", "enum": ["retail", "wholesale", "enterprise"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "customerType", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase Order",
+      "description": "Inbound stock purchase order from a supplier.",
+      "type": "object",
+      "properties": {
+        "purchaseNumber": { "type": "string", "maxLength": 64 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["draft", "pending", "received", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "unpaid", "partial"] },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "stockApplied": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "purchaseNumber",
+        "supplierId",
+        "status",
+        "paymentStatus",
+        "subtotal",
+        "discount",
+        "taxAmount",
+        "totalAmount",
+        "stockApplied",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sales Order",
+      "description": "Outbound sales order linked to invoice and stock deduction.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["completed", "cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "bank_transfer", "credit"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "unpaid", "partial"] },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "invoiceNumber",
+        "customerId",
+        "status",
+        "paymentMethod",
+        "paymentStatus",
+        "subtotal",
+        "discount",
+        "taxAmount",
+        "totalAmount",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockMovement": {
+      "title": "Stock Movement",
+      "description": "Immutable ledger entry for every inventory quantity change.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "movementType": {
+          "type": "string",
+          "enum": ["purchase_received", "sales_deduction", "manual_addition", "manual_reduction", "return", "adjustment"]
+        },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reference": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "performedBy": { "type": "string", "maxLength": 128 },
+        "performedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId",
+        "movementType",
+        "quantityDelta",
+        "previousStock",
+        "newStock",
+        "reference",
+        "performedBy",
+        "createdAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Operational alerts for stock, sales, purchases, and system events.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["low_stock", "out_of_stock", "new_sale", "new_purchase", "payment_received", "employee_activity", "system"]
+        },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "targetRole": { "type": "string", "enum": ["all", "super_admin", "manager", "staff"] },
+        "isRead": { "type": "boolean" },
+        "relatedEntityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "message", "targetRole", "isRead", "createdAt"]
+    },
+    "BusinessSettings": {
+      "title": "Business Settings",
+      "description": "Global organization configuration.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 140 },
+        "businessEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "defaultTaxRate": { "type": "number" },
+        "defaultPageSize": { "type": "number" },
+        "dateFormat": { "type": "string", "maxLength": 32 },
+        "setupCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "currency", "defaultTaxRate", "setupCompleted", "updatedAt"]
+    },
+    "DemoSeedStatus": {
+      "title": "Demo Seed Status",
+      "description": "Immutable one-time sentinel document tracking initial workspace demo data seeding.",
+      "type": "object",
+      "properties": {
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role records"
+    },
+    "/employeeInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/EmployeeInvite" },
+      "description": "Pre-assigned employee onboarding records"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Vendor directory"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Master product catalog and stock levels"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Inbound purchase orders"
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Outbound sales orders and invoices"
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable inventory ledger"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "System and operational notifications"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Organization configuration document"
+    },
+    "/demoSeedStatus/{statusId}": {
+      "schema": { "$ref": "#/entities/DemoSeedStatus" },
+      "description": "Immutable one-time workspace demo seed sentinel"
+    }
+  }
+}
